@@ -51,9 +51,36 @@
     </div>
   </div>
 
+  <!-- Modal Panduan / Tour Guide Interaktif -->
+  <div id="modal-tour" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl border border-emerald-200 max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <span id="tour-step-badge" class="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+          Langkah 1 / 5
+        </span>
+        <button id="btn-tour-tutup" type="button" class="text-xs font-semibold text-slate-400 hover:text-slate-700">
+          Tutup ✕
+        </button>
+      </div>
+      <div class="space-y-1.5">
+        <h3 id="tour-judul" class="text-lg font-bold text-slate-900">Selamat Datang di Temensis</h3>
+        <p id="tour-isi" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+      </div>
+      <div id="tour-dots" class="flex items-center justify-center gap-1.5 pt-1"></div>
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <button id="btn-tour-prev" type="button" class="rounded-xl border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed">
+          Sebelumnya
+        </button>
+        <button id="btn-tour-next" type="button" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 px-5 py-2 text-xs font-semibold text-white">
+          Selanjutnya
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Header Utama -->
   <header id="header-utama" class="no-print hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div id="header-logo-sekolah" class="hidden w-11 h-11 rounded-xl border border-slate-200 bg-white p-1 shrink-0 flex items-center justify-center overflow-hidden"></div>
         <div>
@@ -64,6 +91,9 @@
 
       <div class="flex flex-wrap items-center gap-2">
         <input id="nama-guru" type="text" placeholder="Nama Guru" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white w-44 sm:w-52" />
+        <button id="btn-buka-tour" type="button" class="rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 px-3 py-2 text-xs font-semibold text-emerald-800">
+          Panduan
+        </button>
         <button id="btn-kembali-cover" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700">
           Cover
         </button>
@@ -74,7 +104,7 @@
     </div>
 
     <!-- Navigasi Tab -->
-    <nav class="max-w-5xl mx-auto px-4 pb-3 flex flex-wrap gap-2">
+    <nav class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 pb-3 flex flex-wrap gap-2">
       <button type="button" data-tab="evaluasi" class="tab-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold bg-emerald-600 text-white">Evaluasi Harian</button>
       <button type="button" data-tab="siswa" class="tab-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200">Data Siswa</button>
       <button type="button" data-tab="laporan" class="tab-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200">Dokumen Laporan</button>
@@ -83,26 +113,23 @@
   </header>
 
   <!-- Halaman Awal (Cover) -->
-  <section id="halaman-cover" class="max-w-4xl mx-auto px-4 py-10 sm:py-16">
+  <section id="halaman-cover" class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
     <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-          <div class="w-full sm:w-52 h-40 rounded-2xl border border-slate-200 bg-white flex items-center justify-center p-3 overflow-hidden shrink-0">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="flex flex-col lg:flex-row lg:items-center gap-6 w-full">
+          <div class="w-full lg:w-[430px] h-44 sm:h-52 rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50 via-lime-50/70 to-white flex items-center justify-center p-3 overflow-hidden shrink-0 shadow-sm">
             <div id="cover-logo-sekolah" class="w-full h-full flex items-center justify-center"></div>
           </div>
-          <div class="space-y-1.5">
-            <span class="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-semibold text-emerald-800">
-              Teman Siswa • 100% Offline • Privasi Lokal
-            </span>
+          <div class="space-y-2 flex-1">
             <h1 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
               Temensis
             </h1>
             <p id="cover-nama-sekolah" class="text-sm text-slate-500">
-              AN-NAHL Percikan Iman Jambi • Teman siswa berbasis aplikasi untuk mencatat perkembangan harian, poin sikap, cadangan lokal &amp; Google Drive pribadi, serta dokumen laporan siap cetak.
+              AN-NAHL Percikan Iman Jambi • Teman siswa berbasis aplikasi untuk mencatat perkembangan harian, poin sikap, cadangan lokal (.json), serta dokumen laporan siap cetak.
             </p>
             <p class="text-xs text-slate-600 leading-relaxed pt-0.5">
-              <strong>Apa itu Temensis?</strong> Perangkat aplikasi pendamping guru (<em>Teman Siswa</em>) yang bekerja langsung di browser.
-              <strong>Tujuannya:</strong> membantu guru mendokumentasikan kebaikan, kesalahan, tindak lanjut, dan rekap tumbuh kembang anak secara cepat, adil, dan terjaga privasinya.
+              <strong>Apa itu Temensis?</strong> Perangkat aplikasi pendamping guru (<em>Teman Siswa</em>) yang bekerja langsung secara offline.
+              <strong>Tujuannya:</strong> membantu guru mendokumentasikan data kebaikan, kesalahan, tindak lanjut, dan rekap tumbuh kembang, adil, dan terjaga privasinya hingga penerimaan raport setiap akhir semester maupun dibutuhkan.
             </p>
           </div>
         </div>
@@ -119,7 +146,7 @@
         </div>
         <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-1">
           <p class="text-xs font-bold text-emerald-700">3. Laporan &amp; Cadangan</p>
-          <p class="text-xs text-slate-600">Cetak PDF, ekspor CSV/JSON, arsip semester, atau Drive.</p>
+          <p class="text-xs text-slate-600">Cetak PDF, ekspor CSV/JSON, serta arsip semester.</p>
         </div>
       </div>
 
@@ -129,22 +156,22 @@
           <p class="text-[11px] text-slate-400">Penanda data lokal di browser ini agar Anda tahu apakah sudah ada siswa/catatan tersimpan.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btn-cover-tour" type="button" class="rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-semibold px-4 py-2.5">
+            Lihat Panduan
+          </button>
           <label class="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 cursor-pointer">
             Impor Cadangan (.json)
             <input id="cover-impor-json" type="file" accept="application/json,.json" class="hidden" />
           </label>
           <button id="btn-cover-offline" type="button" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 shadow-sm">
-            Masuk Mode Offline
-          </button>
-          <button id="btn-cover-drive" type="button" class="rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 shadow-sm">
-            Masuk &amp; Hubungkan Drive
+            Masuk Aplikasi
           </button>
         </div>
       </div>
     </div>
   </section>
 
-  <main id="main-aplikasi" class="hidden max-w-5xl mx-auto px-4 py-6 space-y-6">
+  <main id="main-aplikasi" class="hidden max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
     <!-- Banner Pengingat Cadangan -->
     <div id="banner-cadangan" class="no-print hidden rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <p id="teks-banner-cadangan" class="text-xs sm:text-sm text-amber-900 font-medium"></p>
@@ -334,30 +361,6 @@
           </div>
         </div>
 
-        <!-- Menu Login Google Drive Pribadi -->
-        <div class="rounded-xl border border-sky-200 p-4 space-y-3 bg-sky-50/40">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold text-slate-900">Login Google Drive Pribadi</h3>
-              <p id="status-gdrive" class="text-xs text-slate-600 mt-0.5">Belum terhubung.</p>
-            </div>
-            <button id="btn-login-gdrive" type="button" class="rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold px-3.5 py-2">
-              Login Google Drive
-            </button>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input id="input-gdrive-client-id" type="text" placeholder="Google OAuth Client ID (.apps.googleusercontent.com)" class="sm:col-span-2 rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white" />
-            <button id="btn-simpan-gdrive-id" type="button" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold px-3 py-2 text-xs">
-              Simpan Client ID
-            </button>
-          </div>
-          <div id="panel-aksi-gdrive" class="hidden flex flex-wrap gap-2">
-            <button id="btn-gdrive-unggah" type="button" class="rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5">Unggah Cadangan ke Drive</button>
-            <button id="btn-gdrive-ambil" type="button" class="rounded-lg border border-sky-300 bg-white hover:bg-sky-100 text-sky-900 text-xs font-semibold px-3 py-1.5">Ambil Cadangan dari Drive</button>
-            <button id="btn-logout-gdrive" type="button" class="rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold px-3 py-1.5">Keluar Google Drive</button>
-          </div>
-        </div>
-
         <!-- Ekspor / Impor / Arsip -->
         <div class="flex flex-wrap gap-2">
           <button id="btn-ekspor-json" type="button" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2.5">Ekspor Cadangan (.json)</button>
@@ -371,16 +374,24 @@
         </div>
 
         <!-- Pengaturan PIN Lokal -->
-        <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center gap-2">
-          <input id="input-pin-baru" type="password" inputmode="numeric" maxlength="8" placeholder="Atur PIN Lokal (4-8 digit)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs w-52" />
-          <button id="btn-simpan-pin" type="button" class="rounded-xl bg-slate-800 text-white text-xs font-semibold px-3.5 py-2">Simpan PIN</button>
-          <button id="btn-hapus-pin" type="button" class="rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold px-3.5 py-2">Hapus PIN</button>
+        <div class="rounded-xl border border-slate-200 p-4 space-y-2.5 bg-slate-50/60">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Kunci PIN Lokal (Opsional)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Mengunci layar aplikasi agar catatan siswa tidak mudah dibuka orang lain saat HP/laptop guru sedang dipinjam. PIN tersimpan lokal di browser ini.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="input-pin-baru" type="password" inputmode="numeric" maxlength="8" placeholder="Atur PIN Lokal (4-8 digit)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs w-52 bg-white" />
+            <button id="btn-simpan-pin" type="button" class="rounded-xl bg-slate-800 text-white text-xs font-semibold px-3.5 py-2">Simpan PIN</button>
+            <button id="btn-hapus-pin" type="button" class="rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold px-3.5 py-2">Hapus PIN</button>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="no-print max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400">
+  <footer class="no-print max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-400">
     Temensis (Teman Siswa) • Schema v1 • Data tersimpan 100% lokal di perangkat Anda
   </footer>
 
@@ -393,34 +404,47 @@
   <script>
     const STORAGE_KEY = 'jurnal_siswa_state_v1';
     const SCHEMA_VERSION = 1;
-    const GDRIVE_FILE_NAME = 'jurnal-siswa-cadangan.json';
     const LOGO_ANNAHL_SVG = `
-      <svg viewBox="0 0 260 220" class="w-full h-full" role="img" aria-label="Logo AN-NAHL Percikan Iman Jambi — Temensis">
+      <svg viewBox="0 0 520 220" class="w-full h-full" role="img" aria-label="Poster Logo AN-NAHL Percikan Iman Jambi — Temensis">
         <defs>
+          <linearGradient id="posterBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ecfdf5" />
+            <stop offset="55%" stop-color="#f7fee7" />
+            <stop offset="100%" stop-color="#dcfce7" />
+          </linearGradient>
           <linearGradient id="bgHex" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#bef264" />
             <stop offset="100%" stop-color="#4ade80" />
           </linearGradient>
         </defs>
-        <text x="130" y="26" text-anchor="middle" fill="#16a34a" font-size="22" font-weight="700" font-family="Arial, sans-serif">النحل</text>
-        <polygon points="130,36 186,68 186,124 130,156 74,124 74,68" fill="url(#bgHex)" stroke="#0f172a" stroke-width="4" stroke-linejoin="round" />
-        <ellipse cx="162" cy="82" rx="22" ry="11" transform="rotate(-24 162 82)" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5" />
-        <ellipse cx="166" cy="100" rx="18" ry="9" transform="rotate(14 166 100)" fill="#7dd3fc" stroke="#0f172a" stroke-width="2.5" />
-        <ellipse cx="132" cy="114" rx="24" ry="16" fill="#facc15" stroke="#0f172a" stroke-width="2.5" />
-        <path d="M122 101 L122 127 M136 99 L136 129" stroke="#0f172a" stroke-width="4.5" />
-        <circle cx="113" cy="90" r="16" fill="#fbbf24" stroke="#0f172a" stroke-width="2.5" />
-        <path d="M108 75 Q102 60 94 62 M117 75 Q124 60 132 62" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
-        <circle cx="108" cy="87" r="2.6" fill="#0f172a" />
-        <circle cx="119" cy="87" r="2.6" fill="#0f172a" />
-        <path d="M107 94 Q113 100 119 94" fill="none" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round" />
-        <rect x="92" y="100" width="32" height="20" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" />
-        <line x1="108" y1="100" x2="108" y2="120" stroke="#0f172a" stroke-width="2" />
-        <circle cx="200" cy="54" r="11" fill="#fef08a" stroke="#eab308" stroke-width="2" />
-        <path d="M200 47 L202 52 L207 52 L203 55 L204.5 60 L200 57 L195.5 60 L197 55 L193 52 L198 52 Z" fill="#f59e0b" />
-        <text x="130" y="176" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="800" font-family="Inter, Arial, sans-serif" letter-spacing="0.6">AN-NAHL</text>
-        <rect x="58" y="184" width="144" height="26" rx="13" fill="#059669" />
-        <text x="130" y="201" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="Inter, Arial, sans-serif" letter-spacing="1.8">TEMENSIS</text>
-        <text x="130" y="218" text-anchor="middle" fill="#475569" font-size="8.5" font-weight="600" font-family="Inter, Arial, sans-serif" letter-spacing="0.4">Teman Siswa • Percikan Iman Jambi</text>
+        <rect x="0" y="0" width="520" height="220" rx="18" fill="url(#posterBg)" />
+        <circle cx="470" cy="40" r="68" fill="#bbf7d0" opacity="0.45" />
+        <circle cx="52" cy="195" r="56" fill="#fef08a" opacity="0.45" />
+        <text x="114" y="30" text-anchor="middle" fill="#15803d" font-size="22" font-weight="700" font-family="Arial, sans-serif">النحل</text>
+        <polygon points="114,40 166,70 166,124 114,154 62,124 62,70" fill="url(#bgHex)" stroke="#0f172a" stroke-width="4" stroke-linejoin="round" />
+        <ellipse cx="144" cy="84" rx="20" ry="10" transform="rotate(-24 144 84)" fill="#38bdf8" stroke="#0f172a" stroke-width="2.4" />
+        <ellipse cx="148" cy="101" rx="16" ry="8.5" transform="rotate(14 148 101)" fill="#7dd3fc" stroke="#0f172a" stroke-width="2.4" />
+        <ellipse cx="116" cy="115" rx="22" ry="15" fill="#facc15" stroke="#0f172a" stroke-width="2.4" />
+        <path d="M107 103 L107 127 M120 101 L120 129" stroke="#0f172a" stroke-width="4.2" />
+        <circle cx="99" cy="92" r="15" fill="#fbbf24" stroke="#0f172a" stroke-width="2.4" />
+        <path d="M94 78 Q88 64 81 66 M103 78 Q110 64 117 66" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" />
+        <circle cx="94" cy="89" r="2.5" fill="#0f172a" />
+        <circle cx="105" cy="89" r="2.5" fill="#0f172a" />
+        <path d="M93 96 Q99 102 105 96" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" />
+        <rect x="80" y="102" width="30" height="19" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="2.1" />
+        <line x1="95" y1="102" x2="95" y2="121" stroke="#0f172a" stroke-width="1.9" />
+        <circle cx="178" cy="56" r="10" fill="#fef08a" stroke="#eab308" stroke-width="2" />
+        <path d="M178 49.5 L180 54 L184.5 54 L181 57 L182.3 61.5 L178 58.8 L173.7 61.5 L175 57 L171.5 54 L176 54 Z" fill="#f59e0b" />
+        <text x="114" y="177" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="800" font-family="Inter, Arial, sans-serif" letter-spacing="0.8">AN-NAHL</text>
+        <text x="114" y="196" text-anchor="middle" fill="#475569" font-size="10" font-weight="600" font-family="Inter, Arial, sans-serif">Percikan Iman Jambi</text>
+        <rect x="208" y="42" width="132" height="28" rx="14" fill="#059669" />
+        <text x="274" y="61" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="Inter, Arial, sans-serif" letter-spacing="2">TEMENSIS</text>
+        <text x="208" y="100" fill="#0f172a" font-size="25" font-weight="800" font-family="Inter, Arial, sans-serif">Teman Siswa</text>
+        <text x="208" y="128" fill="#334155" font-size="14" font-weight="600" font-family="Inter, Arial, sans-serif">Jurnal Tumbuh Kembang &amp; Poin Harian</text>
+        <rect x="208" y="148" width="118" height="30" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5" />
+        <text x="267" y="167" text-anchor="middle" fill="#047857" font-size="11.5" font-weight="700" font-family="Inter, Arial, sans-serif">100% Offline</text>
+        <rect x="336" y="148" width="152" height="30" rx="10" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5" />
+        <text x="412" y="167" text-anchor="middle" fill="#0369a1" font-size="11.5" font-weight="700" font-family="Inter, Arial, sans-serif">Siap Cetak PDF &amp; .JSON</text>
       </svg>
     `.trim();
 
@@ -436,10 +460,9 @@
     function buatStateBawaan() {
       return {
         schemaVersion: SCHEMA_VERSION,
-        namaGuru: 'Ibu Ratna Kusuma',
+        namaGuru: 'Bapak Ijul',
         namaSekolah: 'AN-NAHL Percikan Iman Jambi',
         logoSekolah: '',
-        gdriveClientId: '',
         pinKode: '',
         terakhirEkspor: '',
         intervalPengingatHari: 7,
@@ -461,7 +484,6 @@
         namaGuru: typeof mentah.namaGuru === 'string' ? mentah.namaGuru : bawaan.namaGuru,
         namaSekolah: typeof mentah.namaSekolah === 'string' ? mentah.namaSekolah.trim() : '',
         logoSekolah: typeof mentah.logoSekolah === 'string' && mentah.logoSekolah.startsWith('data:image/') ? mentah.logoSekolah : '',
-        gdriveClientId: typeof mentah.gdriveClientId === 'string' ? mentah.gdriveClientId.trim() : '',
         pinKode: typeof mentah.pinKode === 'string' ? mentah.pinKode.trim() : '',
         terakhirEkspor: typeof mentah.terakhirEkspor === 'string' ? mentah.terakhirEkspor : '',
         intervalPengingatHari: Number(mentah.intervalPengingatHari) || 7,
@@ -486,8 +508,6 @@
     let undoSnapshot = null;
     let timerToast = null;
     let bannerDitutup = false;
-    let gdriveAccessToken = '';
-    let gdriveTokenClient = null;
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -696,18 +716,64 @@
         if (sampai && c.tanggal > sampai) return false;
         return true;
       });
+      const totalKebaikan = catatan.filter((c) => c.jenis === 'kebaikan').reduce((a, b) => a + (Number(b.poin) || 0), 0);
+      const totalKesalahan = catatan.filter((c) => c.jenis === 'kesalahan').reduce((a, b) => a + (Number(b.poin) || 0), 0);
+      const saldoPoin = totalKebaikan - totalKesalahan;
+
+      const fotoProfilHtml = siswa.foto
+        ? `<img src="${siswa.foto}" alt="Foto ${escapeHtml(siswa.nama)}" class="w-16 h-16 rounded-full object-cover border-2 border-emerald-200 shrink-0" />`
+        : `<div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-xl border-2 border-emerald-200 shrink-0">${escapeHtml((siswa.nama || '?')[0])}</div>`;
+
       wadah.innerHTML = `
         <div class="space-y-5">
-          <div class="border-b border-slate-200 pb-4 flex items-center gap-3.5">
-            <div class="w-16 h-16 rounded-2xl border border-slate-200 bg-white p-1.5 shrink-0 flex items-center justify-center overflow-hidden">${state.logoSekolah ? `<img src="${state.logoSekolah}" alt="Logo Sekolah" class="w-full h-full object-contain" />` : LOGO_ANNAHL_SVG}</div>
-            <div>
-              <p class="text-xs uppercase tracking-wider font-semibold text-emerald-700">${escapeHtml(state.namaSekolah || 'Dokumen Rekap Tumbuh Kembang Siswa')}</p>
-              <h2 class="text-2xl font-bold text-slate-900">${escapeHtml(siswa.nama)}</h2>
-              <p class="text-xs text-slate-500">Kelas: ${escapeHtml(siswa.kelas || '-')} • NIS: ${escapeHtml(siswa.nis || '-')} • Guru: ${escapeHtml(state.namaGuru || '-')}</p>
+          <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              ${fotoProfilHtml}
+              <div>
+                <p class="text-xs uppercase tracking-wider font-semibold text-emerald-700">${escapeHtml(state.namaSekolah || 'Dokumen Rekap Tumbuh Kembang Siswa')}</p>
+                <h2 class="text-2xl font-bold text-slate-900">${escapeHtml(siswa.nama)}</h2>
+                <p class="text-xs text-slate-500">Kelas: ${escapeHtml(siswa.kelas || '-')} • NIS: ${escapeHtml(siswa.nis || '-')} • Guru: ${escapeHtml(state.namaGuru || '-')}</p>
+              </div>
+            </div>
+            <div class="w-14 h-14 rounded-2xl border border-slate-200 bg-white p-1 shrink-0 flex items-center justify-center overflow-hidden">
+              ${state.logoSekolah ? `<img src="${state.logoSekolah}" alt="Logo Sekolah" class="w-full h-full object-contain" />` : LOGO_ANNAHL_SVG}
             </div>
           </div>
-          <div class="space-y-2">
-            ${catatan.length ? catatan.map((c) => `<div class="rounded-xl border border-slate-200 p-3 text-sm"><span class="font-semibold">${escapeHtml(c.tanggal)}</span> — <span class="font-semibold">${escapeHtml(c.kategori)}</span>: ${escapeHtml(c.deskripsi)}</div>`).join('') : '<p class="text-sm text-slate-500">Tidak ada catatan pada rentang tanggal ini.</p>'}
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-center">
+              <p class="text-[11px] font-semibold text-emerald-700 uppercase">Kebaikan</p>
+              <p class="text-lg font-bold text-emerald-900">+${totalKebaikan}</p>
+            </div>
+            <div class="rounded-xl bg-rose-50 border border-rose-200 p-3 text-center">
+              <p class="text-[11px] font-semibold text-rose-700 uppercase">Kesalahan</p>
+              <p class="text-lg font-bold text-rose-900">-${totalKesalahan}</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-center">
+              <p class="text-[11px] font-semibold text-slate-600 uppercase">Saldo Poin</p>
+              <p class="text-lg font-bold text-slate-900">${saldoPoin}</p>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${catatan.length ? catatan.map((c) => {
+              const badge = c.jenis === 'kebaikan'
+                ? 'bg-emerald-100 text-emerald-800'
+                : c.jenis === 'kesalahan'
+                  ? 'bg-rose-100 text-rose-800'
+                  : 'bg-slate-100 text-slate-700';
+              return `
+                <div class="rounded-xl border border-slate-200 p-3.5 text-sm space-y-2 break-inside-avoid">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-semibold text-slate-900">${escapeHtml(c.tanggal)} — ${escapeHtml(c.kategori)}</span>
+                    <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold ${badge}">${c.jenis === 'kebaikan' ? '+' : c.jenis === 'kesalahan' ? '-' : ''}${Number(c.poin) || 0} poin</span>
+                  </div>
+                  <p class="text-slate-700">${escapeHtml(c.deskripsi)}</p>
+                  ${c.tindakLanjut ? `<p class="text-xs text-slate-600"><strong>Tindak lanjut:</strong> ${escapeHtml(c.tindakLanjut)}</p>` : ''}
+                  ${c.foto ? `<div class="pt-1"><img src="${c.foto}" alt="Foto kejadian ${escapeHtml(c.tanggal)}" class="w-40 h-40 rounded-xl object-cover border border-slate-200" /><p class="text-[11px] text-slate-500 mt-1">Dokumentasi: ${escapeHtml(c.kategori)} (${escapeHtml(c.tanggal)})</p></div>` : ''}
+                </div>
+              `;
+            }).join('') : '<p class="text-sm text-slate-500">Tidak ada catatan pada rentang tanggal ini.</p>'}
           </div>
         </div>
       `;
@@ -731,20 +797,6 @@
         if (state.logoSekolah) { renderKontainerLogo(imgLogo, state.logoSekolah); previewLogo.classList.remove('hidden'); }
         else { imgLogo.innerHTML = ''; previewLogo.classList.add('hidden'); }
       }
-
-      const inputClientId = document.getElementById('input-gdrive-client-id');
-      if (inputClientId && document.activeElement !== inputClientId) inputClientId.value = state.gdriveClientId || '';
-      const statusGdrive = document.getElementById('status-gdrive');
-      const panelAksi = document.getElementById('panel-aksi-gdrive');
-      const btnLogin = document.getElementById('btn-login-gdrive');
-      if (statusGdrive) {
-        if (gdriveAccessToken) statusGdrive.textContent = `Terhubung ke Google Drive (${GDRIVE_FILE_NAME}).`;
-        else if (!/^https?:$/i.test(window.location.protocol)) statusGdrive.textContent = 'Mode lokal (file://): Login Google Drive memerlukan http/https (mis. GitHub Pages).';
-        else if (!state.gdriveClientId) statusGdrive.textContent = 'Masukkan Google OAuth Client ID terlebih dahulu.';
-        else statusGdrive.textContent = 'Siap login ke Google Drive pribadi.';
-      }
-      panelAksi?.classList.toggle('hidden', !gdriveAccessToken);
-      if (btnLogin) btnLogin.textContent = gdriveAccessToken ? 'Ganti Akun' : 'Login Google Drive';
     }
 
     function renderSemua() {
@@ -772,8 +824,8 @@
       }
       if (coverSekolah) {
         coverSekolah.textContent = state.namaSekolah
-          ? `${state.namaSekolah} • Catatan harian, poin sikap, cadangan lokal & Google Drive pribadi.`
-          : 'Catatan harian, poin sikap, cadangan lokal & Google Drive pribadi, serta dokumen laporan siap cetak.';
+          ? `${state.namaSekolah} • Catatan harian, poin sikap, cadangan lokal (.json), serta dokumen laporan siap cetak.`
+          : 'Catatan harian, poin sikap, cadangan lokal (.json), serta dokumen laporan siap cetak.';
       }
       if (coverRingkasan) {
         coverRingkasan.textContent = `Guru: ${state.namaGuru || '-'} • ${state.siswa.length} siswa • ${state.catatan.length} catatan tersimpan.`;
@@ -1076,128 +1128,6 @@
       }
     });
 
-    // Google Drive OAuth (drive.file)
-    function muatScriptGIS() {
-      return new Promise((resolve) => {
-        if (window.google?.accounts?.oauth2) return resolve(true);
-        if (document.getElementById('gis-script')) {
-          setTimeout(() => resolve(Boolean(window.google?.accounts?.oauth2)), 1200);
-          return;
-        }
-        const s = document.createElement('script');
-        s.id = 'gis-script';
-        s.src = 'https://accounts.google.com/gsi/client';
-        s.async = true;
-        s.defer = true;
-        s.onload = () => resolve(Boolean(window.google?.accounts?.oauth2));
-        s.onerror = () => resolve(false);
-        document.head.appendChild(s);
-      });
-    }
-
-    async function cariFileDrive() {
-      const q = encodeURIComponent(`name='${GDRIVE_FILE_NAME}' and trashed=false`);
-      const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&spaces=drive&fields=files(id,name)`, {
-        headers: { Authorization: `Bearer ${gdriveAccessToken}` }
-      });
-      if (!res.ok) throw new Error('Gagal memeriksa Google Drive');
-      const data = await res.json();
-      return data.files?.[0] || null;
-    }
-
-    document.getElementById('btn-simpan-gdrive-id')?.addEventListener('click', () => {
-      state.gdriveClientId = (document.getElementById('input-gdrive-client-id')?.value || '').trim();
-      gdriveTokenClient = null;
-      simpanState(true);
-      tampilkanToast('Google Client ID disimpan.');
-    });
-
-    document.getElementById('btn-login-gdrive')?.addEventListener('click', async () => {
-      if (!/^https?:$/i.test(window.location.protocol)) {
-        tampilkanToast('Login Google Drive hanya bisa di http/https (GitHub Pages).', 'info');
-        return;
-      }
-      const clientId = (state.gdriveClientId || document.getElementById('input-gdrive-client-id')?.value || '').trim();
-      if (!clientId) {
-        tampilkanToast('Masukkan Google OAuth Client ID terlebih dahulu.', 'error');
-        return;
-      }
-      state.gdriveClientId = clientId;
-      const siap = await muatScriptGIS();
-      if (!siap) {
-        tampilkanToast('Gagal memuat layanan Google.', 'error');
-        return;
-      }
-      gdriveTokenClient = window.google.accounts.oauth2.initTokenClient({
-        client_id: clientId,
-        scope: 'https://www.googleapis.com/auth/drive.file',
-        callback: (resp) => {
-          if (resp?.access_token) {
-            gdriveAccessToken = resp.access_token;
-            renderInfoPenyimpanan();
-            tampilkanToast('Terhubung ke Google Drive.');
-          } else {
-            tampilkanToast('Login dibatalkan.', 'error');
-          }
-        }
-      });
-      gdriveTokenClient.requestAccessToken({ prompt: gdriveAccessToken ? 'select_account' : 'consent' });
-    });
-
-    document.getElementById('btn-gdrive-unggah')?.addEventListener('click', async () => {
-      try {
-        const ada = await cariFileDrive();
-        const isi = JSON.stringify(state, null, 2);
-        if (ada?.id) {
-          await fetch(`https://www.googleapis.com/upload/drive/v3/files/${ada.id}?uploadType=media`, {
-            method: 'PATCH',
-            headers: { Authorization: `Bearer ${gdriveAccessToken}`, 'Content-Type': 'application/json' },
-            body: isi
-          });
-        } else {
-          const boundary = 'jurnal_siswa_boundary';
-          const body = `--${boundary}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({ name: GDRIVE_FILE_NAME, mimeType: 'application/json' })}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${isi}\r\n--${boundary}--`;
-          await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
-            method: 'POST',
-            headers: { Authorization: `Bearer ${gdriveAccessToken}`, 'Content-Type': `multipart/related; boundary=${boundary}` },
-            body
-          });
-        }
-        tampilkanToast('Cadangan diunggah ke Google Drive.');
-      } catch {
-        tampilkanToast('Gagal mengunggah ke Google Drive.', 'error');
-      }
-    });
-
-    document.getElementById('btn-gdrive-ambil')?.addEventListener('click', async () => {
-      try {
-        const ada = await cariFileDrive();
-        if (!ada?.id) { tampilkanToast('Belum ada cadangan di Drive.', 'info'); return; }
-        const res = await fetch(`https://www.googleapis.com/drive/v3/files/${ada.id}?alt=media`, {
-          headers: { Authorization: `Bearer ${gdriveAccessToken}` }
-        });
-        const parsed = await res.json();
-        if (!Array.isArray(parsed?.siswa) || !Array.isArray(parsed?.catatan)) {
-          tampilkanToast('Format cadangan di Drive tidak valid.', 'error');
-          return;
-        }
-        state = normalisasiState(parsed);
-        simpanState(true);
-        tampilkanToast('Cadangan dipulihkan dari Drive.');
-      } catch {
-        tampilkanToast('Gagal mengambil cadangan dari Drive.', 'error');
-      }
-    });
-
-    document.getElementById('btn-logout-gdrive')?.addEventListener('click', () => {
-      if (gdriveAccessToken && window.google?.accounts?.oauth2?.revoke) {
-        window.google.accounts.oauth2.revoke(gdriveAccessToken, () => {});
-      }
-      gdriveAccessToken = '';
-      renderInfoPenyimpanan();
-      tampilkanToast('Keluar dari Google Drive.');
-    });
-
     ['filter-kelas-catatan', 'filter-jenis-catatan'].forEach((id) => document.getElementById(id)?.addEventListener('change', renderDaftarCatatan));
     document.getElementById('filter-kelas-siswa')?.addEventListener('change', renderDaftarSiswa);
     ['laporan-siswa', 'laporan-dari', 'laporan-sampai'].forEach((id) => document.getElementById(id)?.addEventListener('change', renderDokumenLaporan));
@@ -1251,14 +1181,9 @@
       renderSemua();
     }
 
-    document.getElementById('btn-masuk-jurnal')?.addEventListener('click', () => aktifkanTab('evaluasi'));
     document.getElementById('btn-cover-offline')?.addEventListener('click', () => {
       aktifkanTab('evaluasi');
       tampilkanToast('Mode Offline aktif: data tersimpan di perangkat ini.');
-    });
-    document.getElementById('btn-cover-drive')?.addEventListener('click', () => {
-      aktifkanTab('penyimpanan');
-      document.getElementById('btn-login-gdrive')?.click();
     });
     document.getElementById('btn-kembali-cover')?.addEventListener('click', tampilkanCover);
     document.getElementById('cover-impor-json')?.addEventListener('change', (e) => {
@@ -1273,6 +1198,87 @@
     });
 
     document.querySelectorAll('.tab-btn').forEach((btn) => btn.addEventListener('click', () => aktifkanTab(btn.dataset.tab)));
+
+    // Fitur Demo / Tour Guide Interaktif
+    const LANGKAH_TOUR = [
+      {
+        tab: 'evaluasi',
+        judul: '1. Evaluasi Harian Cepat',
+        isi: 'Catat kebaikan (+), kesalahan (-), atau kejadian penting siswa hanya dalam beberapa detik. Anda juga bisa menambahkan tindak lanjut guru dan melampirkan foto kejadian sebagai dokumentasi.'
+      },
+      {
+        tab: 'siswa',
+        judul: '2. Kelola Data & Foto Siswa',
+        isi: 'Tambahkan daftar siswa, kelas, NIS, tanggal lahir, dan foto profil. Saldo poin masing-masing siswa akan dihitung secara otomatis dari seluruh catatan harian yang masuk.'
+      },
+      {
+        tab: 'laporan',
+        judul: '3. Dokumen Laporan Siap Cetak',
+        isi: 'Pilih siswa dan rentang tanggal untuk melihat ringkasan poin, foto profil anak, foto kejadian, serta tindak lanjut guru. Klik "Cetak / PDF" atau "Unduh Siap Cetak (.html)" untuk dibagikan ke orang tua.'
+      },
+      {
+        tab: 'penyimpanan',
+        judul: '4. Cadangan & Identitas Sekolah',
+        isi: 'Semua data tersimpan 100% lokal di browser perangkat ini (offline). Gunakan "Ekspor Cadangan (.json)" secara rutin, atur logo sekolah, atau kunci aplikasi dengan PIN lokal.'
+      },
+      {
+        tab: 'evaluasi',
+        judul: '5. Siap Digunakan!',
+        isi: 'Anda sudah siap menggunakan Temensis. Data contoh bawaan (Aisyah & Bima) boleh diedit atau dihapus kapan saja. Klik tombol "Panduan" di bagian atas jika ingin mengulang tur ini.'
+      }
+    ];
+
+    let tourIndex = 0;
+
+    function renderLangkahTour() {
+      const item = LANGKAH_TOUR[tourIndex];
+      if (!item) return;
+      aktifkanTab(item.tab);
+      document.getElementById('tour-step-badge').textContent = `Langkah ${tourIndex + 1} / ${LANGKAH_TOUR.length}`;
+      document.getElementById('tour-judul').textContent = item.judul;
+      document.getElementById('tour-isi').textContent = item.isi;
+
+      const btnPrev = document.getElementById('btn-tour-prev');
+      const btnNext = document.getElementById('btn-tour-next');
+      if (btnPrev) btnPrev.disabled = tourIndex === 0;
+      if (btnNext) btnNext.textContent = tourIndex === LANGKAH_TOUR.length - 1 ? 'Selesai' : 'Selanjutnya';
+
+      const dots = document.getElementById('tour-dots');
+      if (dots) {
+        dots.innerHTML = LANGKAH_TOUR.map((_, idx) => (
+          `<span class="h-1.5 rounded-full transition-all ${idx === tourIndex ? 'w-6 bg-emerald-600' : 'w-1.5 bg-slate-200'}"></span>`
+        )).join('');
+      }
+    }
+
+    function bukaTour() {
+      tourIndex = 0;
+      renderLangkahTour();
+      document.getElementById('modal-tour')?.classList.remove('hidden');
+    }
+
+    function tutupTour() {
+      document.getElementById('modal-tour')?.classList.add('hidden');
+    }
+
+    document.getElementById('btn-buka-tour')?.addEventListener('click', bukaTour);
+    document.getElementById('btn-cover-tour')?.addEventListener('click', bukaTour);
+    document.getElementById('btn-tour-tutup')?.addEventListener('click', tutupTour);
+    document.getElementById('btn-tour-prev')?.addEventListener('click', () => {
+      if (tourIndex > 0) {
+        tourIndex -= 1;
+        renderLangkahTour();
+      }
+    });
+    document.getElementById('btn-tour-next')?.addEventListener('click', () => {
+      if (tourIndex < LANGKAH_TOUR.length - 1) {
+        tourIndex += 1;
+        renderLangkahTour();
+      } else {
+        tutupTour();
+        tampilkanToast('Selamat menggunakan Temensis!');
+      }
+    });
 
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('catatan-tanggal').value = new Date().toISOString().slice(0, 10);
